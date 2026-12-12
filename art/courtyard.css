@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --bg: #f5e9ce;
+  --surface: #fffbef;
+  --line: #d7bb8b;
+  --ink: #392718;
+  --muted: #695036;
+  --accent: #963e1c;
+}
+body { background: linear-gradient(155deg, #fff8df, var(--bg) 60%, #e4e8c8); }
+h1 { color: #54341f; text-shadow: 0 2px #fffdf2; }
+.frame, .panel, details { border-radius: 6px; }
+.frame { box-shadow: 0 8px 30px #593a2129; }
+.board { background: #734327; box-shadow: inset 0 0 0 3px #ae713c; }
+button, textarea { background: #fff5dd; border-color: #ccad78; }
+textarea { background: #fffef8; }
+.levels [aria-pressed="true"], .stage-clear .primary, #generate-level {
+  background: #a33f1e; color: #fff8e8; border-color: #843519;
+}
+.dialogue { background: #fff8e7fa; border: 2px solid #8b542e; box-shadow: 0 4px 18px #56351e44; }
+#portrait, .reward-preview img { background: #f5e1be; }
+.button-move, .hud dd { color: var(--ink); }
+#hp, #blueprint-error { color: #a52819; }
+.steps li[data-done="true"] { color: #387037; }
+.steps li[data-current="true"], footer a { color: var(--accent); }
+.message[data-outcome="won"] { background: #edf4d8; }
+.message[data-outcome="lost"] { background: #fce7db; }

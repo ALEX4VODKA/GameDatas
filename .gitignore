@@ -1,0 +1,14 @@
+/Docs/
+/PLANT.md
+/PROGRESS.md
+/AGENTS.md
+/WORLD.md
+/Gameres/
+/GameDatas-migration.zip
+
+.env
+.env.*
+!.env.example
+/art/build/
+/art/reviews/
+__pycache__/
