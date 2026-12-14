@@ -8,7 +8,7 @@
     "handover": "那是团子按的爪印。它也想请人来玩。来，带上这把青穗剑。"
   },
   "art": {
-    "scene": "beacon", "tint": "#bd592b", "light": "#ffce62", "weather": "none",
+    "scene": "courtyard", "tint": "#bd592b", "light": "#ffce62", "weather": "none",
     "emblem": ["........", "########", "#+....+#", "#.++++.#", "#..##..#", "#......#", "########", "........"]
   },
   "spawn": [4,10],

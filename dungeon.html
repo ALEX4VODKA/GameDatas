@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="game-build" content="offline">
 <title>驿路</title>
 <style>
 :root { color-scheme: dark; --bg: #0c1115; --surface: #131c20; --line: #2b3639; --ink: #edf0e8; --muted: #acbcb9; --accent: #e7c17e; font: 15px/1.55 system-ui, "Microsoft YaHei", sans-serif; }
@@ -10,6 +11,7 @@
 body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at 28% -10%, #293637, transparent 55%), var(--bg); }
 button, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
+select { font:inherit; padding:7px; color:#322317; background:#fff8df; border:1px solid #bc995e; border-radius:6px; max-width:100%; }
 button:focus-visible, summary:focus-visible, textarea:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 main { width: min(1160px, calc(100% - 40px)); margin: 27px auto 44px; }
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 19px; }
@@ -80,6 +82,8 @@ footer a { color: #ccd6ce; }
     <div><h1>驿路</h1><p>沿驿路前行，赴一场旧约。</p></div>
     <nav class="levels" aria-label="演示关卡">
       <button type="button" data-level="demo" aria-pressed="true">试玩示例 · 第七盏灯</button>
+      <select id="adventure-choice" aria-label="本地试玩模板"></select>
+      <button type="button" id="play-adventure">试玩模板</button>
     </nav>
   </header>
   <div class="play">
@@ -99,7 +103,7 @@ footer a { color: #ccd6ce; }
         <div id="stage-clear" class="dialogue stage-clear" role="dialog" aria-labelledby="stage-clear-title" aria-describedby="stage-ending" hidden>
           <div class="reward-preview">
             <img id="portal-image" alt="">
-            <div><strong id="stage-clear-title">关卡完成</strong><span>获得传送符环</span></div>
+            <div><strong id="stage-clear-title">关卡完成</strong><span id="stage-prize">获得传送符环</span></div>
           </div>
           <p id="stage-ending"></p>
           <div class="key-guide">
@@ -123,8 +127,9 @@ footer a { color: #ccd6ce; }
         <summary>创作关卡</summary>
         <p id="creation-offline" hidden>通过本地服务打开游戏后，可以用 DeepSeek 生成关卡。</p>
         <form class="creation-form" id="creation-form" hidden>
+          <select id="creator-template" aria-label="生成时采用的玩法"><option value="">自动匹配玩法 · 含战斗与互动</option></select>
           <label for="creation-prompt">描述场景、配色、任务或难度</label>
-          <textarea id="creation-prompt" name="prompt" rows="2" maxlength="300" placeholder="游侠为师父找回儿时的木笛。绿色森林，金色萤火，走南门。" required></textarea>
+          <textarea id="creation-prompt" name="prompt" rows="2" maxlength="300" placeholder="游侠在森林帮守山人找水晶，用来镇压怪物。" required></textarea>
           <div class="key-guide">
             <button type="submit" id="generate-level">生成并试玩</button>
             <button type="button" id="generation-fallback" hidden>试玩预置关卡</button>
@@ -5901,6 +5906,118 @@ WQea//47f9/xy/dAZeXZv7eh53l/+44MZGVlZSWOnD0N09NDfb7vA8hR7WdRAUCzCYyMQ6A5jGwqcyXM
   }
 }
 </script>
+<script id="journey-maps" type="application/json">
+{
+  "fork": {
+    "name": "南北岔路",
+    "rects": [[2,8,11,12],[11,6,14,14],[14,5,31,7],[14,13,31,15],[31,6,35,14],[35,8,54,12]],
+    "spawn": [4,10], "start": [6,9], "points": [[22,6],[25,14]], "finish": [48,10]
+  },
+  "bend": {
+    "name":"折径",
+    "rects":[[2,8,11,12],[9,4,13,12],[13,4,25,7],[23,4,26,15],[26,12,41,15],[39,8,43,15],[43,8,55,12]],
+    "spawn":[4,10],"start":[6,9],"points":[[18,5],[34,14]],"finish":[48,10]
+  },
+  "bridge": {
+    "name":"连桥",
+    "rects":[[2,7,11,12],[11,9,16,11],[16,6,24,14],[24,9,31,11],[31,6,39,14],[39,9,44,11],[44,7,55,13]],
+    "spawn":[4,10],"start":[6,9],"points":[[19,9],[35,11]],"finish":[48,10]
+  },
+  "loop": {
+    "name": "环线",
+    "rects": [[2,8,10,12],[10,4,13,16],[13,3,38,5],[13,15,38,17],[25,5,27,15],[38,4,42,16],[42,9,55,12]],
+    "spawn": [4,10], "start": [6,9], "points": [[20,4],[31,16]], "finish": [49,10]
+  }
+}
+</script>
+<script id="adventures" type="application/json">
+{
+  "allies": {
+    "name":"岔路求援","route":"fork","scene":"grove","roles":["smith","scout"],
+    "steps":["start","choose","fight:chosen","finish"],
+    "plot":"向两位帮手任选一位求援，在所选支路反击，找终点接应人。两位各自有办法，终点对白适用于任一选择。",
+    "reply":"林伯，跟小时候一样，我管树梢，你看好线头！",
+    "text":["借一阵风","两队风筝缠住了树梢，山里的捣蛋鬼还在扯线。","林伯","阿禾，挑个帮手搭把手吧。把捣蛋鬼赶跑，小满就能收线了。","竹匠阿巧","线轴我来摇，你去赶走想抢线的那位。","巡林人许溪","我护住风筝尾巴，别让它咬第二口！","小满","都收回来啦。咦，怎么还多了一只？","风筝上写着歪歪扭扭的几个字：下次也带我玩。"]
+  },
+  "sluice": {
+    "name":"双闸合流","route":"loop","scene":"ferry","roles":["switch","switch"],
+    "steps":["start","both","fight:center","finish"],
+    "plot":"按任意顺序启动两个机关，引出中央横道的怪物，击退后向终点报告。",
+    "reply":"老周，上次晃掉了我一只鞋，这次可得把两边都调好。",
+    "text":["水声慢半拍","两岸的水车一快一慢，把小渡船晃得像个摇篮。","船工老周","把两边闸板都扳平，横道浮上来，底下的家伙就待不住了。","北闸","木齿卡进凹槽，北岸的水轮匀了。","南闸","水面低了一寸，南岸的踏板露了出来。","摆渡人阿蓑","总算稳了。你看，我这碗茶一滴也没洒。","渡船开出去好远，老周才发现阿蓑喝的是空碗。"]
+  },
+  "rescue": {
+    "name":"折返救援","route":"bend","scene":"grove","roles":["scout","smith"],
+    "steps":["fight:start","start","fight:b","b","a","home"],
+    "plot":"开场先打退袭击者，问起点的人，赶到远端救出B，再折回找A，最后返回起点。finish_line 是起点人物重逢时的对白。",
+    "reply":"班主别急，他这鼓点我听了八年，准找得到。",
+    "text":["迷路的鼓手","一阵乱鼓从弯道传来，营地边也冒出了拦路的家伙。","班主","小鼓手在山弯被堵住了！接到他，回程叫上领队。","领队阿七","鼓点又对了，我一听就知道是他。咱们回营地！","小鼓手","你听见了！我打的可是加急的开场锣鼓。","班主","人齐了。小鼓手，你今天可算独奏了一回。","班主把这段新鼓点记进了开场曲。"]
+  },
+  "relay": {
+    "name":"烽火接力","route":"bend","scene":"beacon","roles":["lamp","lamp"],
+    "steps":["start","a","fight:a","b","fight:b"],
+    "plot":"依次点亮两盏信灯，每点一盏就守住该处。第二场胜利直接结束。",
+    "reply":"我记得，去年那群小家伙还烤糊了我的饼。",
+    "text":["今晚两盏灯","送货的车队等着两盏灯指方向。","守灯人","点一盏，守一盏。别让那群爱扑火的家伙把灯吹灭。","松坡灯","第一盏亮了。树丛里有动静！","桥头灯","车轮声越来越近，守住这最后一盏。","车夫","看见了！","车夫摇了两下铃，正好一盏灯回一声。"]
+  },
+  "relic": {
+    "name":"晶石镇守","route":"loop","scene":"crystal","roles":["crystal","switch"],
+    "steps":["start","a","b","fight:b","finish"],
+    "plot":"从A取得委托物，在B使用它引出怪物，一战后向接应人报平安。保留玩家指定的物品和用途。",
+    "reply":"好嘞，还是咱们上回歇脚的石座吧？",
+    "text":["会打嗝的石头","守山人在找一块能让洞口安静下来的水晶。","守山人","先取下晶簇里那块蓝水晶，再把它嵌到石座上。捣乱的家伙准会现身。","蓝水晶","刚摸到手，水晶就打了个小嗝。","石座","水晶咔哒一声落稳。石座底下也响了一声嗝！","阿蓝","安静啦！原来那家伙一直在跟水晶学打嗝。","守山人把水晶留在了石座上，山道终于消停了。"]
+  },
+  "watch": {
+    "name":"守住桥头","route":"bridge","scene":"ferry","roles":["smith","lamp"],
+    "steps":["start","a","fight:a","fight:a","b","finish"],
+    "plot":"和修桥人A交谈，原地连续抵挡两波敌人，点亮B通行灯，再通知终点旅客。",
+    "reply":"上次过桥还欠他一回人情呢，我去看看。",
+    "text":["桥上慢些走","桥板少了一块，赶集的人已经排成长队。","里正","问问修桥的鲁师傅还缺什么。","鲁师傅","给我挡两拨捣乱的，我好钉牢木板。完事点亮通行灯。","通行灯","绿灯亮起，桥板踩起来稳稳当当。","卖梨人","能过了？第一筐梨得给鲁师傅留着。","桥上又热闹起来，鲁师傅的工具箱里多了两个梨。"]
+  },
+  "scout": {
+    "name":"巡查水痕","route":"loop","scene":"ferry","roles":["mark","mark"],
+    "steps":["start","first","fight:other","remaining","finish"],
+    "plot":"任意先查一处水痕，赶走盘踞在另一处的怪物，再查第二处，最后汇报。两个记录可互换顺序。",
+    "reply":"又差两格？我带上了你教我用的那把尺。",
+    "text":["谁动了水尺","两岸的刻度一夜之间差了足足两格。","巡堤人","先看哪边都行。另一头要是有东西捣乱，赶走它再量。","北岸木尺","木尺上有一条新鲜的泥线。","南岸石尺","两串湿脚印踩在最上面的刻度上。","管堤人","原来是踩着木尺荡秋千，怪不得水位总在跳！","两边的水尺终于又报出了同一个数。"]
+  },
+  "breakout": {
+    "name":"突围会合","route":"bridge","scene":"beacon","roles":["scout","smith"],
+    "steps":["fight:start","start","a","b","fight:finish"],
+    "plot":"开场清敌后询问起点，沿途依次联络两位同伴，在终点打退最后一波即通关。",
+    "reply":"怪不得少了两个声部。我顺着桥找去！",
+    "text":["锣声开道","锣鼓队堵在桥口，第一声锣已经招来了麻烦。","锣手","谢谢你开道！请先跟吹笛的说一声，再去叫打鼓的。","笛手","我的调子找回来了，鼓手还在等拍子呢。","鼓手","最后一段我来起拍，出口就拜托你了。","接应人","人都到了。","桥口一通，锣鼓队踏着整齐的拍子进了镇。"]
+  },
+  "cross": {
+    "name":"两岸夹击","route":"fork","scene":"grove","roles":["scout","smith"],
+    "steps":["start","fight:a","a","fight:b","b","finish"],
+    "plot":"先清北路、再清南路，每次战后分别与获救的当地人交谈，最后汇合。",
+    "reply":"阿枝的嗓门我认得。您先把茶泡上！",
+    "text":["两岸喊话","河两边各有一个采茶人被困。","茶铺掌柜","先走北路救阿枝，再转去南路找小叶。见到他们记得问个平安。","阿枝","茶篓还在。对面小叶的嗓子都快喊哑了。","小叶","谢谢！我喊的可是让阿枝把午饭留一半。","送饭人","两份饭都在这儿，还热着呢。","两人终于坐下来，才发现各自都带了午饭。"]
+  },
+  "alarm": {
+    "name":"回防营地","route":"fork","scene":"archive","roles":["switch","switch"],
+    "steps":["start","choose","fight:start","home"],
+    "plot":"两路任选一个机关启动，敌人会袭击起点。赶回营地保卫委托人，回到他身边结算。finish_line 由起点人物说。",
+    "reply":"这回我可要捂好耳朵，上次铃响吓了我一跳。",
+    "text":["谁敲了铃","书库的铜铃丢了铃舌，得试试旧机关。","管书人","挑一路拉响铃绳，听见脚步就回来帮我看门。","北侧铃绳","梁上叮的一声，营地那边传来脚步。","南侧铃绳","绳子一抖，营地的书箱跟着响了。","管书人","守住了！铃舌就挂在那家伙的腰带上。","管书人把铜铃挂好，又在下面贴了张轻声慢走的纸条。"]
+  },
+  "seal": {
+    "name":"逆序封印","route":"loop","scene":"crystal","roles":["switch","crystal"],
+    "steps":["start","b","fight:center","a","finish"],
+    "plot":"先去南侧B取得晶核，在中央打退拦路者，再去北侧A封住裂隙，最后汇报。",
+    "reply":"难怪咱俩上回念了三遍都没用。南边先走！",
+    "text":["倒着念的口诀","石壁上刻着一行从右往左读的口诀。","抄书人","我看懂了！先取南边的晶核，清掉横道的怪物，再合上北边石盘。","北侧石盘","石盘扣住晶核，裂缝一点点合拢。","南侧晶核","它暖乎乎的。横道上传来了一串脚步声。","守洞人","你们终于把口诀读顺了。","守洞人给口诀添了个箭头，免得明天又有人读反。"]
+  },
+  "duel": {
+    "name":"擂台试炼","route":"bridge","scene":"courtyard","roles":["smith","scout"],
+    "steps":["start","choose","fight:finish","fight:finish","finish"],
+    "plot":"任选一位教头获得支援，去终点连续打赢两场，再找裁判结算。",
+    "reply":"说好了，赢来的糕咱们一人一半。",
+    "text":["茶摊擂台","今天的擂台赛，头奖是刚出锅的桂花糕。","报幕人","先挑一位教头指点，到对岸连过两场再找裁判。","陆教头","借你一股巧劲，出招记得看准方向。","程教头","别急，我备了护身符，能替你挡一下。","裁判","两场全胜！第一块糕归你，第二块给谁？","阿禾把糕掰成两半，分给了两位教头。"]
+  }
+}
+</script>
 <script>
 "use strict";
 
@@ -5922,7 +6039,7 @@ const themes = {
   amber: { light: "#ffc77b", tint: "#211208", banner: "bannerYellow", treasure: "#ffc36c" },
   blue: { light: "#94c6e6", tint: "#111a2e", banner: "bannerBlue", treasure: "#9cdaff" }
 };
-const scenes = { beacon: "灯站", archive: "档案室", ferry: "渡口", grove: "林地", crystal: "晶洞" };
+const scenes = { beacon: "灯站", archive: "档案室", ferry: "渡口", grove: "林地", crystal: "晶洞", courtyard: "驿站" };
 const weatherNames = { none: "无风", snow: "飘雪", sparks: "流萤" };
 
 const $ = id => document.getElementById(id);
@@ -5930,10 +6047,22 @@ const canvas = $("board");
 const context = canvas.getContext("2d");
 const levelButtons = document.querySelectorAll("[data-level]");
 const presets = JSON.parse($("levels").textContent);
+const journeyMaps = JSON.parse($("journey-maps").textContent);
+const adventures = JSON.parse($("adventures").textContent);
+for (const [id, template] of Object.entries(adventures)) {
+  for (const select of [$("adventure-choice"), $("creator-template")]) {
+    select.add(new Option(template.name + " · " + journeyMaps[template.route].name, id));
+  }
+  presets[id] = {
+    template:id, text:template.text, reply:template.reply, hero:"ranger", difficulty:"normal",
+    art:{...presets.demo.art, scene:template.scene,
+      light:template.scene === "crystal" ? "#8aeaff" : "#ffda85",
+      tint:template.scene === "ferry" ? "#27678e" : "#995622"}
+  };
+}
 const courtyard = JSON.parse($("courtyard").textContent);
 if (courtyard) {
   document.querySelector('[data-level="demo"]').textContent = "试玩示例 · " + presets.demo.title;
-  document.querySelector("header p").textContent = courtyard.name + " · 过木桥，送请帖，赶一场茶会。";
 }
 /* COURTYARD_RENDERER */
 const kits = { knight: ["blade", "gilt"], ranger: ["dagger", "saber"], mage: ["twig", "ruby"] };
@@ -5967,6 +6096,8 @@ function buildMap(level) {
       else if (x <= 42) { y = b; r = x > 38 && x < 42 ? 2 : 1; }
       else if (x < 47) y = slope(b,10,(x-42)/5);
       else r = Math.min(4,x-46,56-x);
+      if (level.terrain === "grove" && ((x >= 3 && x <= 8) || (x >= 27 && x <= 32))) r += 1;
+      if (level.terrain === "crystal" && ((x >= 3 && x <= 8) || (x >= 23 && x <= 28))) r = Math.max(1, r - 1);
       spans[x] = [y-r,y+r];
       for (let row = y-r; row <= y+r; row++) floor[row][x] = true;
     }
@@ -5979,6 +6110,28 @@ function buildMap(level) {
   }
   return { width, rooms, spans, floor, walkable: ([x,y]) => floor[y]?.[x] === true,
     roomAt: p => rooms.find(room => contains(room, p)) };
+}
+
+function buildJourneyMap(route) {
+  const rooms = journeyMaps[route].rects;
+  const width = 58;
+  const floor = Array.from({ length: height }, () => Array(width).fill(false));
+  for (const [left, top, right, bottom] of rooms) {
+    for (let y=top; y<=bottom; y++) {
+      for (let x=left; x<=right; x++) floor[y][x] = true;
+    }
+  }
+  const walkable = ([x,y]) => floor[y]?.[x] === true;
+  const bands = Array.from({length:width}, (_,x) => {
+    const ranges = [];
+    for (let y=0; y<height; y++) {
+      if (!floor[y][x]) continue;
+      if (floor[y-1]?.[x]) ranges.at(-1)[1] = y;
+      else ranges.push([y,y]);
+    }
+    return ranges;
+  });
+  return {width, rooms, bands, walkable, roomAt: p => rooms.find(room => contains(room,p))};
 }
 
 let map;
@@ -6011,18 +6164,67 @@ function searchGrid(from, allows) {
   return steps;
 }
 
+function validArt(art) {
+  return art && typeof art.scene === "string" && Object.hasOwn(scenes, art.scene) &&
+      typeof art.weather === "string" && Object.hasOwn(weatherNames, art.weather) &&
+      [art.tint, art.light].every(color => typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color)) &&
+      Array.isArray(art.emblem) && art.emblem.length === 8 &&
+      art.emblem.every(row => typeof row === "string" && /^[.+#]{8}$/.test(row)) && art.emblem.join("").includes("#");
+}
+
+// Templates own geometry and task rules. Save only the replaceable content.
+function expandAdventure(plan) {
+  if (plan?.template === undefined) {
+    const j = plan?.journey;
+    if (!j) return plan;
+    if (!["visit","survey"].includes(j.mode)) throw new Error("未知的旅程类型。");
+    const id = j.mode === "visit" ? "allies" : "scout";
+    plan = {...presets[id],hero:plan.hero,art:plan.art,reply:undefined,
+      text:[plan.title,plan.intro,...[j.start,...j.points,j.finish].flatMap(p=>[p.name,p.line]),plan.ending]};
+  }
+  const {template,hero,difficulty,art,text,foe,reply} = plan;
+  if (typeof template !== "string" || !Object.hasOwn(adventures,template) ||
+      !Array.isArray(text) || text.length !== 11 || !text.every(hasText) ||
+      !["easy","normal","hard"].includes(difficulty) || typeof hero !== "string" || !Object.hasOwn(kits,hero) ||
+      (foe !== undefined && !hasText(foe)) || (reply !== undefined && !hasText(reply)) || !validArt(art)) throw new Error("请检查模板、难度、角色、美术或 11 项故事文本。");
+  const {route,roles,steps,name} = adventures[template];
+  const layout = journeyMaps[route];
+  const stop = (at,index,role) => ({at,role,name:text[index],line:text[index+1]});
+  const journey = {
+    name,route,steps,start:stop(layout.start,2,"sage"),finish:stop(layout.finish,8,text[8] === text[2] ? "sage" : "scout"),
+    points:layout.points.map((at,i)=>stop(at,4+2*i,roles[i]))
+  };
+  return {template,hero,difficulty,art,text,foe,reply,journey,spawn:layout.spawn,
+    title:text[0],intro:text[1],ending:text[10],
+    weapon:{name:{knight:"行路剑",ranger:"短刃",mage:"木杖"}[hero],damage:1}};
+}
+
+function validateJourney(level) {
+  const {journey, spawn} = level;
+  const candidate = buildJourneyMap(journey.route);
+  const stops = [journey.start,...journey.points,journey.finish].map(stop => stop.at);
+  const occupied = new Set(stops.map(positionId));
+  const paths = searchGrid(spawn, p => candidate.walkable(p) && !occupied.has(positionId(p)));
+  if (occupied.size !== stops.length || occupied.has(positionId(spawn)) || !candidate.walkable(spawn) ||
+      !stops.every(p => candidate.walkable(p) && neighbors.some(offset => paths.has(positionId(add(p,offset)))))) {
+    throw new Error("出发点和互动点要落在互不重叠、可以走近的格子。");
+  }
+  return candidate;
+}
+
 function validateLevel(level) {
+  if (level?.journey !== undefined) return validateJourney(level);
   if (!level || ![level.title, level.intro, level.npc?.name, level.npc?.line, level.enemy?.name,
     level.treasure?.name, level.weapon?.name, level.ending].every(hasText) || !Object.hasOwn(themes, level.theme)) {
     throw new Error("请填写标题、故事、人物、武器、宝物和结局，主题使用 amber 或 blue。");
   }
   const art = level.art;
-  if (art !== undefined && (!art || typeof art.scene !== "string" || !Object.hasOwn(scenes, art.scene) ||
-      typeof art.weather !== "string" || !Object.hasOwn(weatherNames, art.weather) ||
-      ![art.tint, art.light].every(color => typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color)) ||
-      !Array.isArray(art.emblem) || art.emblem.length !== 8 ||
-      !art.emblem.every(row => typeof row === "string" && /^[.+#]{8}$/.test(row)) || !art.emblem.join("").includes("#"))) {
+  if (art !== undefined && !validArt(art)) {
     throw new Error("请检查场景和天气、两种六位十六进制颜色，以及由 . + # 组成的 8×8 徽记（至少一个 #）。");
+  }
+  if (level.terrain !== undefined && (!level.trail || !["grove","crystal"].includes(level.terrain) ||
+      level.terrain !== art?.scene)) {
+    throw new Error("地形需与线性关卡的林地或晶洞场景一致。");
   }
   if (level.trail !== undefined && (!["ridge","bank","pass"].includes(level.trail) ||
       !art || !level.story || ![level.story.name,level.story.reply,level.story.handover].every(hasText) ||
@@ -6097,22 +6299,25 @@ function createEnemy(definition, treasureAt) {
   };
 }
 
-function loadLevel(level, id) {
+function loadLevel(plan, id) {
+  const level = expandAdventure(plan);
   map = validateLevel(level);
-  const inn = Boolean(courtyard && level.trail);
+  const traveling = Boolean(level.trail || level.journey);
+  const inn = Boolean(courtyard && level.trail && level.art?.scene === "courtyard");
   const scale = inn ? 3 : 1;
-  canvas.width = level.trail ? 320 * scale : 400;
-  canvas.height = level.trail ? 256 * scale : 320;
+  canvas.width = traveling ? 320 * scale : 400;
+  canvas.height = traveling ? 256 * scale : 320;
   if (generationRequest) {
     generationRequest.abort();
     $("creation-status").textContent = "已取消本次生成。";
   }
   game = {
-    level, id, inn, scale, npcAt: level.npc.at, accepted: false, camera: 0, cameraY: 0,
+    level, plan, id, inn, scale, npcAt: level.npc?.at, accepted: false, camera: 0, cameraY: 0,
+    journey: level.journey ? {stage:0, visited:new Set()} : null,
     player: { at: [...level.spawn], health: maxHealth, facing: directions.up },
-    enemy: createEnemy(level.enemy, level.treasure.at),
-    weapon: level.weapon,
-    followUp: level.followUp ?? {
+    enemy: level.journey ? null : createEnemy(level.enemy, level.treasure.at),
+    weapon: {...level.weapon},
+    followUp: level.journey ? null : level.followUp ?? {
       enemy: { ...level.enemy, name: "巡夜守卫", health: Math.min(5, level.weapon.damage + 2) },
       reward: { name: "巡夜长剑", damage: level.weapon.damage + 1 },
       hint: "带上巡夜长剑，回到宝箱所在的房间击败新来的巡夜守卫。"
@@ -6124,22 +6329,33 @@ function loadLevel(level, id) {
   };
   for (const button of levelButtons) button.setAttribute("aria-pressed", String(button.dataset.level === id));
   $("level-title").textContent = level.title;
+  if (courtyard) {
+    const sceneName = inn ? courtyard.name : scenes[level.art?.scene];
+    document.querySelector("header p").textContent = sceneName ? sceneName + " · " + level.title : level.title;
+  }
   prepareArt(level.art);
   if (!generationRequest && id !== "generated") $("creation-status").textContent = "";
   $("intro").textContent = level.intro;
-  $("blueprint").value = JSON.stringify(level, null, 2);
+  $("blueprint").value = JSON.stringify(plan, null, 2);
   $("blueprint-error").textContent = "";
   $("generation-fallback").hidden = true;
   $("dialogue").hidden = true;
   $("stage-clear").hidden = true;
+  $("portal-image").hidden = false;
+  $("stage-prize").hidden = false;
+  if (game.journey) $("adventure-choice").value = level.template;
   explore(level.spawn);
-  say(level.trail ? "抵达营地" : "进入地牢", "靠近带有感叹号的引路人，按 E 或点击对方交谈。");
+  if (game.journey) {
+    say(level.journey.name,level.intro);
+    startEncounter();
+  }
+  else say(level.trail ? "抵达营地" : "进入地牢", "靠近带有感叹号的引路人，按 E 或点击对方交谈。");
   refresh();
 }
 
 function explore([x, y]) {
   const room = roomAt([x, y]);
-  if (game.level.trail) {
+  if (game.level.trail || game.journey) {
     if (room) game.explored.add(room);
     game.cameraY = Math.min(48, Math.max(0, (y-10)*10));
     game.camera = Math.max(0, Math.min(map.width - canvas.width / game.scale / size, x - 7)) * size;
@@ -6162,7 +6378,7 @@ function explore([x, y]) {
 
 function visible(at) {
   const halfWidth = canvas.width / game.scale / 2;
-  return game.level.trail ? Math.abs(at[0] * size - game.camera - halfWidth) <= halfWidth + size
+  return game.level.trail || game.journey ? Math.abs(at[0] * size - game.camera - halfWidth) <= halfWidth + size
     : game.seen.has(positionId(at));
 }
 
@@ -6172,10 +6388,14 @@ function canTalk() {
     (roomAt(player.at) && roomAt(player.at) === roomAt(game.npcAt) && distance(player.at, game.npcAt) <= 2));
 }
 
-function showDialogue(speaker = game.level.npc.name, line = game.level.npc.line) {
+function showDialogue(speaker = game.level.npc?.name, line = game.level.npc?.line, role) {
   const { level } = game;
-  $("portrait").hidden = !level.trail;
-  if (level.trail) {
+  $("portrait").hidden = !level.trail && !role;
+  if (role) {
+    const inn = game.journey && courtyard && level.art.scene === "courtyard";
+    const portrait = inn && role === level.hero ? "inn_hero" : inn && role === "sage" ? "inn_guide" : role+"idle0";
+    $("portrait").src = sprites[portrait].src;
+  } else if (level.trail) {
     const guide = speaker === level.npc.name;
     const portrait = game.inn ? (guide ? "inn_guide" : "inn_hero") : (guide ? level.guide : level.hero) + "idle0";
     $("portrait").src = sprites[portrait].src;
@@ -6185,20 +6405,22 @@ function showDialogue(speaker = game.level.npc.name, line = game.level.npc.line)
   $("route-hint").hidden = !level.trail || game.pickupDialogue?.item !== "request";
   if (!$("route-hint").hidden) {
     const way = { ridge: "向右上坡", bank: "向右下坡", pass: "沿中道向右" }[level.trail];
-    $("route-hint").textContent = way + "，过木桥拿钥匙。开门取回" + level.treasure.name + "，再到前方驿亭会合。";
+    const crossing = ["grove","crystal"].includes(level.art?.scene) ? "，沿路拿钥匙。" : "，过木桥拿钥匙。";
+    $("route-hint").textContent = way + crossing + "开门取回" + level.treasure.name + "，再到前方会合。";
   }
   const reward = game.pickupDialogue?.item === "reward";
-  $("reward-preview").hidden = !reward;
+  const crystal = game.pickupDialogue?.item === "treasure" && isCrystalTreasure(level.treasure);
+  $("reward-preview").hidden = !(reward || crystal);
   $("dialogue-action").textContent = reward ? "装备并继续" : game.pickupDialogue ? "继续" : "关闭";
-  $("dialogue").style.top = level.trail && game.player.at[1]*size-game.cameraY > 164 ? "4%" : "";
+  $("dialogue").style.top = (level.trail || game.journey) && game.player.at[1]*size-game.cameraY > 164 ? "4%" : "";
   $("dialogue").style.bottom = $("dialogue").style.top ? "auto" : "";
   $("dialogue").hidden = false;
   $("close-dialogue").focus({ preventScroll: true });
 }
 
 function equippedArt(upgraded) {
-  if (!game.level.trail) return "rewardSword";
-  if (game.inn && game.level.hero === "knight") return "inn_sword";
+  if (!game.level.trail && !game.journey) return "rewardSword";
+  if ((game.inn && game.level.hero === "knight") || (game.journey && courtyard && game.level.art.scene==="courtyard")) return "inn_sword";
   return kits[game.level.hero][Number(upgraded)];
 }
 
@@ -6212,6 +6434,15 @@ function showPickupDialogue(item, fallback) {
     $("reward-stats").textContent = `攻击力 ${game.weapon.damage} → ${reward.damage}`;
     showDialogue(game.level.story?.name ?? "获得装备", line);
   } else {
+    const treasure = game.level.treasure;
+    if (item === "treasure" && isCrystalTreasure(treasure)) {
+      const icon = document.createElement("canvas");
+      icon.width = icon.height = 12;
+      drawCrystal(1, 2, "#79e8ec", icon.getContext("2d"));
+      $("reward-image").src = icon.toDataURL();
+      $("reward-name").textContent = treasure.name;
+      $("reward-stats").textContent = "委托物";
+    }
     showDialogue(game.level.story?.name ?? "主角", line);
   }
 }
@@ -6229,8 +6460,10 @@ function closeDialogue() {
 
   game.pickupDialogue = null;
   const pausedFor = performance.now() - pickup.startedAt;
-  game.enemy.nextAction += pausedFor;
-  if (game.enemy.strikeAt) game.enemy.strikeAt += pausedFor;
+  if (game.enemy) {
+    game.enemy.nextAction += pausedFor;
+    if (game.enemy.strikeAt) game.enemy.strikeAt += pausedFor;
+  }
   if (game.nextAttack > pickup.startedAt) game.nextAttack += pausedFor;
   if (pickup.next) {
     pickup.next();
@@ -6268,6 +6501,10 @@ function collectPortal() {
 }
 
 function refresh() {
+  if (game.journey) {
+    refreshJourney();
+    return;
+  }
   const { player, level, weapon, key, door, enemy, outcome, treasureTaken, rewardClaimed, pickupDialogue, portalAt } = game;
   $("hp").textContent = "♥".repeat(player.health) + "♡".repeat(maxHealth - player.health);
   $("hp").setAttribute("aria-label", `生命 ${player.health}/${maxHealth}`);
@@ -6298,6 +6535,10 @@ function refresh() {
     progress[4][0] = "在前方驿亭交还" + level.treasure.name;
     progress.unshift(["与" + level.npc.name + "约定会合", game.accepted]);
   }
+  renderProgress(progress, outcome);
+}
+
+function renderProgress(progress, outcome) {
   const first = progress.findIndex(([, done]) => !done);
   $("steps").replaceChildren(...progress.map(([label, done], index) => {
     const li = document.createElement("li");
@@ -6308,6 +6549,164 @@ function refresh() {
   }));
 }
 
+function journeyStops() {
+  const {start,points,finish,steps} = game.level.journey;
+  if (steps.at(-1) !== "finish") return [start,...points];
+  if (finish.name === start.name) {
+    const departed = game.journey.stage > steps.indexOf("start");
+    return [departed ? finish : start,...points];
+  }
+  return [start,...points,finish];
+}
+
+function currentStep() {
+  return game.level.journey.steps[game.journey.stage];
+}
+
+function activeJourneyStops() {
+  if (game.outcome || game.enemy) return [];
+  const {start,points,finish} = game.level.journey;
+  const step = currentStep();
+  if (["both","first","choose","remaining"].includes(step)) {
+    return points.filter(stop=>!game.journey.visited.has(stop));
+  }
+  return [{start,a:points[0],b:points[1],finish,home:start}[step]];
+}
+
+function startEncounter() {
+  const {level,player,journey:state} = game;
+  const step = currentStep();
+  if (!step.startsWith("fight:")) return;
+  const {start,points:[a,b],finish,steps} = level.journey;
+  const other = state.choice === a ? b : a;
+  const [x,y] = {start,a,b,finish,chosen:state.choice,other,center:{at:[26,10]}}[step.slice(6)].at;
+  const wave = steps[state.stage-1] === step;
+  const offsets = wave ? [-3,3,-2,2] : [3,-3,2,-2];
+  const at = offsets.flatMap(d=>[[x+d,y],[x,y+d]]).find(p=>!solid(p) && !equal(p,player.at));
+  const variant = level.art.scene === "crystal" ? "demon" : "ogre";
+  const role = wave ? "demon" : state.choice === b ? "warden" : variant;
+  const name = level.foe || {demon:"赤角怪",ogre:"山怪",warden:"拦路客"}[role];
+  const health = {easy:2,normal:3,hard:5}[level.difficulty] + Number(wave);
+  game.enemy = {...createEnemy({at,name,health},at),role,room:[x-5,y-5,x+5,y+5],patrol:[at]};
+  say(wave ? "第二波" : name+"出现了", "走近后朝它的方向移动，按空格攻击。红光亮起时可以退开。");
+}
+
+function advanceJourney() {
+  game.journey.stage++;
+  if (currentStep()) {
+    startEncounter();
+    if (!game.enemy) say(game.level.journey.name,journeyObjective(currentStep()));
+    return;
+  }
+  game.outcome = "won";
+  $("portal-image").hidden = true;
+  $("stage-prize").hidden = true;
+  const {ending,journey:{steps,finish}} = game.level;
+  $("stage-ending").textContent = steps.at(-1).startsWith("fight:") ?
+    finish.name+"说：“"+finish.line+"” "+ending : ending;
+  $("stage-clear").hidden = false;
+  $("replay-level").focus({preventScroll:true});
+  say("通关 · " + game.level.title,game.level.ending);
+}
+
+function journeyObjective(step) {
+  const {start,points:[a,b],finish} = game.level.journey;
+  const actions = {lamp:"点亮",switch:"启动",mark:"检查",crystal:"取走"};
+  const verb = p=>(actions[p.role] || "找") + p.name;
+  if (step.startsWith("fight:")) {
+    const place = {a:a.name,b:b.name,start:"起点",center:"中央横道",finish:"终点",other:"另一侧",chosen:"所选支路"};
+    return "迎战 · "+place[step.slice(6)];
+  }
+  return {start:verb(start),a:verb(a),b:verb(b),finish:verb(finish),home:"返回找"+start.name,
+    both:"启动两侧机关",choose:"任选一路支援",first:"任选一处调查",remaining:"调查另一处"}[step];
+}
+
+function journeyHint() {
+  const {enemy,player,journey} = game;
+  const step = currentStep();
+  if (game.outcome) return game.outcome === "lost" ? "生命耗尽，按 R 再试一次。" : "已通关，按 R 重玩。";
+  if (game.pickupDialogue) return "按 E 继续。";
+  const targets = enemy ? [enemy] : activeJourneyStops();
+  const paths = searchGrid(player.at,p=>targets.some(t=>equal(p,t.at)) || !solid(p));
+  const sign = target=>{
+    const next = paths.get(positionId(target.at));
+    if (!next) return "";
+    return next[0] > player.at[0] ? "→" : next[0] < player.at[0] ? "←" : next[1] > player.at[1] ? "↓" : "↑";
+  };
+  if (enemy) return sign(enemy)+" "+enemy.name+" · "+enemy.health+" 生命，面对相邻的敌人按空格。";
+  const labels = targets.map(t=>sign(t)+t.name).join(" / ");
+  if (step === "choose") return labels+" · 前者攻击 +1，后者挡一次伤害。靠近按 E 二选一。";
+  if (step === "both") return labels+" · 已启动 "+journey.visited.size+"/2，靠近按 E。";
+  return labels+" · "+(step === "first" ? "任选一处，" : "")+"靠近按 E 或点击互动。";
+}
+
+function refreshJourney() {
+  const {level,player,weapon,journey,outcome} = game;
+  const {steps,points} = level.journey;
+  $("hp").textContent = "♥".repeat(player.health) + "♡".repeat(maxHealth - player.health);
+  $("hp").setAttribute("aria-label","生命 "+player.health+"/"+maxHealth);
+  $("weapon").textContent = weapon.name+" · "+weapon.damage+" 伤害";
+  const crystal = points.find(p=>p.role === "crystal");
+  $("bag").textContent = journey.shield ? "护盾 × 1" : weapon.damage > 1 ? "强攻" :
+    crystal && journey.visited.size === 1 && journey.visited.has(crystal) ? crystal.name : "空";
+  $("exploration").textContent = "小地图 · 青色是你，黄色是目标，红色是敌人。";
+  $("action-hint").textContent = journeyHint();
+  renderProgress(steps.map((step,i)=>[journeyObjective(step),i<journey.stage]),outcome);
+}
+
+function moveJourney(offset) {
+  const {player,enemy} = game;
+  player.facing = offset;
+  const next = add(player.at,offset);
+  if (passageClosed(...next)) {
+    say("暂时无法通行",game.level.template === "watch" ? "替修桥人守住两波，桥面就能铺好。" : "扳动两边的机关，让横道浮出水面。");
+    return false;
+  }
+  if (solid(next) || (enemy && equal(next,enemy.at))) return false;
+  player.at = next;
+  player.movingUntil = performance.now() + 220;
+  explore(next);
+  return true;
+}
+
+function interactJourney(clicked) {
+  const nearby = stop=>distance(game.player.at,stop.at) === 1;
+  const active = activeJourneyStops();
+  const stop = clicked ?? active.find(nearby);
+  if (!stop || !nearby(stop) || !active.includes(stop)) {
+    say("当前任务",journeyHint());
+    return;
+  }
+  const step = currentStep();
+  const {points,finish} = game.level.journey;
+  const state = game.journey;
+  game.pickupDialogue = {
+    item:"journey",startedAt:performance.now(),
+    next:()=>{
+      if (step === "start" && game.level.reply) {
+        game.pickupDialogue = {item:"journey",startedAt:performance.now(),next:advanceJourney};
+        showDialogue("我",game.level.reply,game.level.hero);
+        return;
+      }
+      if (points.includes(stop)) state.visited.add(stop);
+      if (step === "both" && state.visited.size < 2) {
+        say("还差一处",journeyHint());
+        return;
+      }
+      if (step === "choose" || step === "first") state.choice = stop;
+      if (step === "choose") {
+        if (stop === points[0]) game.weapon.damage++;
+        else state.shield = true;
+      }
+      advanceJourney();
+    }
+  };
+  const travels = step === "start" && finish.name === stop.name && game.level.journey.steps.at(-1) === "finish";
+  const line = travels ? stop.line+" 我先去终点等你。" : step === "home" ? finish.line : stop.line;
+  showDialogue(stop.name,line,
+    ["sage","scout","smith"].includes(stop.role) ? stop.role : undefined);
+}
+
 function blockedStage(x) {
   if (!game.level.trail) return "";
   if (x >= 10 && !game.accepted) return "先与营地的委托人交谈。";
@@ -6316,13 +6715,23 @@ function blockedStage(x) {
   return "";
 }
 
+// The same obstruction controls movement, path hints, the minimap and the floor.
+function passageClosed(x,y) {
+  const {template,journey} = game.level;
+  if (template === "watch") return x>=26 && x<=29 && game.journey.stage < journey.steps.indexOf("b");
+  if (template === "sluice") return x>=25 && x<=27 && y>=8 && y<=12 && game.journey.visited.size < 2;
+  return false;
+}
+
 function solid(p) {
+  if (game.journey) return !walkable(p) || passageClosed(...p) || journeyStops().some(stop=>equal(p,stop.at));
   const { level, door } = game;
   return !walkable(p) || (!door && equal(p, level.gate)) ||
     equal(p, game.npcAt) || equal(p, level.treasure.at);
 }
 
 function move(offset) {
+  if (game.journey) return moveJourney(offset);
   const { player, level, enemy } = game;
   player.facing = offset;
   const next = add(player.at, offset);
@@ -6375,10 +6784,13 @@ function attack() {
   game.nextAttack = now + 240;
   const target = add(player.at, player.facing);
   game.swing = { at: target, facing: player.facing, until: now + 150 };
-  if (enemy.health > 0 && equal(target, enemy.at)) {
+  if (enemy?.health > 0 && equal(target, enemy.at)) {
     enemy.health = Math.max(0, enemy.health - weapon.damage);
     game.flash = now + 150;
-    if (game.rewardClaimed && enemy.health === 0) {
+    if (game.journey && enemy.health === 0) {
+      game.enemy = null;
+      advanceJourney();
+    } else if (game.rewardClaimed && enemy.health === 0) {
       game.portalAt = [...enemy.at];
       say("首领倒下", "拾取传送符环，带着约定回家。走到符环上，或靠近后按 E 拾取。");
     } else {
@@ -6389,7 +6801,7 @@ function attack() {
 
 function updateEnemy(now) {
   const { player, enemy, outcome } = game;
-  if (outcome || !enemy.health || now < enemy.nextAction) return;
+  if (outcome || !enemy?.health || now < enemy.nextAction) return;
   const range = distance(player.at, enemy.at);
   const inRoom = contains(enemy.room, enemy.at);
   const paths = searchGrid(enemy.at, p => !solid(p) && (!inRoom || contains(enemy.room, p)));
@@ -6402,6 +6814,12 @@ function updateEnemy(now) {
     } else {
       enemy.strikeAt = 0;
       enemy.nextAction = now + attackRecovery;
+      if (game.journey?.shield) {
+        game.journey.shield = false;
+        say("护盾消散","挡住了一次攻击。");
+        refresh();
+        return;
+      }
       player.health--;
       if (!player.health) game.outcome = "lost";
       say(game.outcome ? "冒险中止" : `${enemy.name}击中了你`, game.outcome ? "按 R 或点击重开再试一次。" : "失去 1 点生命。");
@@ -6423,6 +6841,7 @@ function updateEnemy(now) {
   if (!next || equal(next, player.at)) return;
   if (next[0] !== enemy.at[0]) enemy.facing = Math.sign(next[0] - enemy.at[0]);
   enemy.at = next;
+  if (game.journey) $("action-hint").textContent = journeyHint();
   enemy.movingUntil = now + 220;
 }
 
@@ -6445,6 +6864,10 @@ function talkToNpc() {
 }
 
 function interact() {
+  if (game.journey) {
+    interactJourney();
+    return;
+  }
   const { player, level, enemy } = game;
   if (game.portalAt && distance(player.at, game.portalAt) <= 1) {
     collectPortal();
@@ -6468,7 +6891,7 @@ function interact() {
 
 function act(action) {
   if (action === "restart") {
-    loadLevel(game.level, game.id);
+    loadLevel(game.plan, game.id);
     return;
   }
   if (game.outcome) return;
@@ -6516,10 +6939,11 @@ function aura(x, y, radius, color) {
   fill(gradient, x - radius, y - radius, radius * 2, radius * 2);
 }
 
-function glyph(x, y, color, rows) {
+function glyph(x, y, color, rows, target = context) {
+  target.fillStyle = color;
   rows.forEach((row, dy) => {
     for (let dx = 0; dx < row.length; dx++) {
-      if (row[dx] === "X") fill(color, x + dx, y + dy, 1, 1);
+      if (row[dx] === "X") target.fillRect(x + dx, y + dy, 1, 1);
     }
   });
 }
@@ -6538,6 +6962,12 @@ function prepareArt(art) {
       ctx.fillRect(x + 2, y + 2, 1, 1);
     }
   });
+  if (game.journey) {
+    const {route, name} = game.level.journey;
+    const difficulty = {easy:"简单",normal:"普通",hard:"困难"}[game.level.difficulty];
+    $("art-label").textContent = [scenes[art.scene],journeyMaps[route].name,name,difficulty].join(" · ");
+    return;
+  }
   const difficulty = ["简单", "普通", "困难"][game.level.enemy.health - 1];
   $("art-label").textContent = [game.inn ? courtyard.name : scenes[art.scene], weatherNames[art.weather],
     game.level.trail ? {ridge:"北坡",bank:"南岸",pass:"中道"}[game.level.trail] : game.level.gate[1] === 5 ? "北门" : "南门",
@@ -6746,7 +7176,30 @@ function drawSky(art, now) {
   const { width:w, height:h } = canvas;
   const shift = game.camera;
   const sky = context.createLinearGradient(0,0,0,145);
-  sky.addColorStop(0, "#101425"); sky.addColorStop(.65, art.tint); sky.addColorStop(1, art.light);
+  if (art.scene === "crystal") {
+    sky.addColorStop(0, "#090e27");
+    sky.addColorStop(1, "#223456");
+    fill(sky,0,0,w,h);
+    for (let x=0;x<w;x+=4) {
+      const t=x+shift*.45;
+      const edge=26+Math.round(15*Math.cos(t/19)+10*Math.sin(t/42));
+      fill("#111831",x,0,4,edge);
+      fill("#182345",x,edge,4,7);
+    }
+    for (let i=0;i<9;i++) {
+      const x=(i*71+640-Math.floor(shift/3))%320;
+      aura(x,76+i*51%144,24,art.light+"26");
+    }
+    return;
+  }
+  const forest = art.scene === "grove";
+  if (forest) {
+    sky.addColorStop(0, "#90c5ba");
+    sky.addColorStop(.65, "#a8c381");
+    sky.addColorStop(1, "#f1dfa2");
+  } else {
+    sky.addColorStop(0, "#101425"); sky.addColorStop(.65, art.tint); sky.addColorStop(1, art.light);
+  }
   fill(sky,0,0,w,h);
   const mx = 240 - Math.floor(shift/6);
   aura(mx,38,56,art.light + "55");
@@ -6762,10 +7215,12 @@ function drawSky(art, now) {
     for (let x=0;x<w;x+=2) {
       const t = x + Math.floor(shift*(layer+1)/6);
       const y = Math.floor(69+layer*23 + 19*Math.cos(t/37+layer*4) + 9*Math.sin(t/15+layer) + 3*Math.cos(t/4));
-      fill(["#24213980","#171b2da8","#111b28"][layer],x,y,2,h-y);
-      if (layer===2 && x%6===0) pine(x,y+5,10+(t*23%17),"#111b28");
+      const ridge = (forest ? ["#adc98b","#61875d","#395f47"] : ["#24213980","#171b2da8","#111b28"])[layer];
+      fill(ridge,x,y,2,h-y);
+      if (layer===2 && x%6===0) pine(x,y+5,10+(t*23%17),ridge);
     }
   }
+  if (forest) return;
   fill("#10202f",0,176,w,h-176);
   for (let i=0;i<200;i++) {
     const x = (i*71 + Math.floor(now/650) + 640 - Math.floor(shift/3))%320;
@@ -6785,6 +7240,37 @@ function pine(x,y,h,color) {
   }
 }
 
+function isCrystalTreasure(treasure) {
+  return treasure.icon === "crystal" || /水晶|晶石|冰晶/.test(treasure.name);
+}
+
+function drawCrystal(x, y, light, target = context) {
+  glyph(x, y, "#1c344a", ["   XX", "  XXXX", " XXXXXXX", "XXXXXXXXX", "XXXXXXXXX", " XXXXXXX", "  XXXXX"], target);
+  glyph(x+1, y, light, ["   X", "  XXX", " XXXX", "XXXXX", " XXXX", "  XX", "  X"], target);
+  glyph(x+4, y+2, "#effff9", [" X", "XX", "X"], target);
+}
+
+function drawNaturalGround(px, top, bottom, scene) {
+  const py = top*size, edge = (bottom+1)*size;
+  const forest = scene === "grove";
+  fill(forest ? "#38523e" : "#222a45",px,edge,size,forest ? 18 : 27);
+  for (let y=top;y<=bottom;y++) {
+    const variation=(px+y*13)%3;
+    const ground=forest ? ["#806348","#8b7051","#927655"] : ["#4e5873","#566280","#5e6b88"];
+    fill(ground[variation],px,y*size,size,size);
+    for (let i=0;i<4;i++) {
+      const x=px+(i*5+y)%13;
+      fill(forest ? "#a48257" : "#7486a1",x,y*size+2+(i*7+variation)%13,2+i%2,1);
+    }
+  }
+  fill(forest ? "#6a944a" : "#829bb5",px,py,size,2);
+  fill(forest ? "#506c38" : "#35435e",px,edge-2,size,3);
+  for(let i=0;i<4;i++) {
+    const drop=4+(px+i*7)%13;
+    fill(forest ? "#577243" : "#3a4b68",px+i*4,edge,3,drop);
+  }
+}
+
 function drawTrail(art, now) {
   const { light, tint, scene, weather } = art;
   const { spans } = map;
@@ -6797,7 +7283,9 @@ function drawTrail(art, now) {
   for (let x=first;x<=last;x++) {
     const [top,bottom] = spans[x];
     const px=x*size, py=top*size, edge=(bottom+1)*size;
-    if (bridge(x)) {
+    if (scene==="grove" || scene==="crystal") {
+      drawNaturalGround(px,top,bottom,scene);
+    } else if (bridge(x)) {
       fill(ink,px+3,edge,6,35);
       fill(wood,px+4,edge,2,33);
       fill("#382332",px,edge,16,6);
@@ -6850,15 +7338,9 @@ function drawTrail(art, now) {
         fill("#30513e",px+3*j,edge,1,len);
         fill(j%2?"#769247":"#498461",px+3*j,edge+len-3,3,3);
       }
-    } else if (scene==="crystal") {
-      for(let j=0;j<3;j++) {
-        const h=7+(x*5+j*7)%16;
-        for(let i=0;i<h;i++) {
-          const d=Math.min(3,1+Math.floor(i/3));
-          fill(tint,px+5*j+3-d,py-h+i,2*d,1);
-          fill(light,px+5*j+3-d,py-h+i,d,1);
-        }
-      }
+    } else if (scene==="crystal" && x%2===0) {
+      drawCrystal(px+2,py-9,light);
+      drawCrystal(px+7,edge+4,light);
     } else if (scene==="archive" && !bridge(x)) {
       fill(ink,px,py-14,16,14);
       for(let j=0;j<5;j++) {
@@ -6944,7 +7426,158 @@ function drawTrail(art, now) {
   }
 }
 
+function drawSwing(x,y,step,flip,rewardClaimed,style) {
+  const {swing} = game;
+  const now = performance.now();
+  const weaponArt = equippedArt(rewardClaimed);
+  context.save();
+  context.translate(x+8, y+8+step);
+  const angle = Math.atan2(swing.facing[1],swing.facing[0]);
+  context.rotate(angle + Math.PI/2 + .75 - (swing.until-now)/100);
+  const length = weaponArt === "inn_sword" ? (rewardClaimed ? 23 : 16) : Math.round((sprites[weaponArt].naturalHeight || 20) * .82);
+  if (rewardClaimed) aura(0,6-length,12,style.light + "70");
+  const bladeWidth = weaponArt === "inn_sword" ? length/4 : 8;
+  sprite(weaponArt,-bladeWidth/2,6-length,bladeWidth,length,flip);
+  context.restore();
+}
+
+function drawRoute(active) {
+  const x0=8, y0=6;
+  fill("#101d23df",x0-2,y0,62,21);
+  for (let x=0;x<map.width;x++) {
+    for (const [top,bottom] of map.bands[x]) {
+      for (let y=top;y<=bottom;y++) {
+        if (!passageClosed(x,y)) fill("#8a8870",x0+x,y0+y,1,1);
+      }
+    }
+  }
+  const mark = ([x,y],color) => {
+    fill("#211820",x0+x-2,y0+y-2,5,5);
+    fill(color,x0+x-1,y0+y-1,3,3);
+  };
+  for (const stop of active) mark(stop.at,"#ffdc57");
+  if (game.enemy) mark(game.enemy.at,"#ff594c");
+  const [px,py] = game.player.at;
+  fill("#65f7fa",x0+px-1,y0+py-1,3,3);
+}
+
+function drawJourney(now) {
+  const {level, player, camera, cameraY} = game;
+  const {art} = level;
+  const active = activeJourneyStops();
+  context.imageSmoothingEnabled = false;
+  context.save();
+  drawSky(art,now);
+  const innScene = courtyard && art.scene === "courtyard";
+  if (innScene || art.scene === "ferry") {
+    fill(innScene ? courtyard.water : "#387583",0,144,320,112);
+    for (let i=0;i<88;i++) fill("#ffeeb967",(i*47+Math.floor(now/450))%320,144+i*23%112,3+i%9,1);
+  }
+  context.translate(-camera,-cameraY);
+  for (let col=Math.max(0,camera/size-1); col<Math.min(map.width,camera/size+22); col++) {
+    for (const [top,bottom] of map.bands[col]) {
+      const px=col*size, edge=(bottom+1)*size;
+      const bridge = level.journey.route === "bridge" && bottom-top === 2;
+      if (bridge) {
+        if (passageClosed(col,top)) continue;
+        for (let dx=0;dx<16;dx+=4) {
+          fill("#703c2b",px+dx,top*size,4,edge-top*size);
+          fill("#d99c59",px+dx,top*size,3,edge-top*size-3);
+        }
+        fill("#ffdc87",px,top*size,size,1);
+      } else if (art.scene === "grove" || art.scene === "crystal") {
+        drawNaturalGround(px,top,bottom,art.scene);
+        fill(art.tint+"23",px,top*size,size,edge-top*size);
+        for (let row=top;row<=bottom;row++) {
+          if (passageClosed(col,row)) fill("#305f70",px,row*size,size,size);
+        }
+        if (col%3 === 0) {
+          if (art.scene === "grove") pine(px+7,top*size,14+col%15,"#294b36");
+          else drawCrystal(px+1,top*size-8,art.light);
+        }
+      } else {
+        sprite(innScene ? "inn_wall" : "wall",px,edge);
+        if (innScene && [3,17,33,46].includes(col)) sprite("inn_tea",px,top*size-30,40,30);
+        if (art.scene === "archive" && col%4===0) sprite("crate",px,top*size-16);
+        if (art.scene === "beacon" && col%6===0) sprite("bannerYellow",px,top*size-16);
+        for (let row=top;row<=bottom;row++) {
+          if (passageClosed(col,row)) {
+            fill("#305f70",px,row*size,size,size);
+            fill("#80c7d0",px+2,row*size+5,8,1);
+            continue;
+          }
+          const paving = art.scene === "courtyard" && sprites.inn_paving ? "inn_paving" : "floor"+(1+(col+row)%3);
+          sprite(paving,px,row*size);
+          fill(art.tint+"40",px,row*size,size,size);
+        }
+      }
+    }
+  }
+  const {enemy,swing} = game;
+  const actors = [...journeyStops(),{at:player.at,role:level.hero,player:true}];
+  if (enemy) actors.push(enemy);
+  for (const actor of actors.sort((a,b)=>a.at[1]-b.at[1])) {
+    if (!visible(actor.at)) continue;
+    const [x,y] = actor.at.map(v=>v*size);
+    const done = game.journey.visited.has(actor);
+    const color = done ? "#71ffc1" : art.light;
+    fill("#13112165",x+1,y+12,14,3);
+    if (actor.role === "crystal") {
+      if (!done) {
+        aura(x+8,y+6,18,"#49cdeba8");
+        drawCrystal(x+3,y+3,"#4bdef6");
+      }
+    } else if (["lamp","mark","switch"].includes(actor.role)) {
+      fill("#462c28",x+5,y,6,14);
+      fill("#98603c",x+6,y,2,14);
+      if (actor.role === "lamp") {
+        fill("#432b21",x+2,y-7,12,11);
+        if (done) aura(x+8,y-3,27,color+"9a");
+        fill(done ? color : "#937460",x+4,y-6,8,8);
+        fill("#dfab56",x+1,y-8,14,2);
+      } else if (actor.role === "switch") {
+        fill("#633527",x+1,y+8,14,5);
+        fill(color,x+(done ? 9 : 1),y-2,6,6);
+        fill(color,x+3,y+10,10,1);
+      } else {
+        for (let i=0;i<5;i++) fill(color,x+6,y+i*3,i%2 ? 4 : 7,1);
+      }
+    } else {
+      const running = (actor.player ? player : actor).movingUntil > now;
+      const innActor = innScene && (actor === enemy || actor.player || actor === level.journey.start);
+      const id = innActor ? (actor === enemy ? "inn_guard" : actor.player ? "inn_hero" : "inn_guide") :
+        actor.role + (running ? "run" : "idle") + Math.floor(now/(running ? 70 : 210))%4;
+      const h = innActor ? 29 : sprites[id].naturalHeight || 28;
+      const w = innActor ? Math.round(h*sprites[id].naturalWidth/sprites[id].naturalHeight) || 18 : sprites[id].naturalWidth || 16;
+      if (actor === enemy && enemy.strikeAt) aura(x+8,y,24,"#ff3323cc");
+      sprite(id,x+(size-w)/2,y+15-h,w,h,actor.player ? player.facing[0] < 0 : player.at[0] < actor.at[0]);
+      if (actor === enemy) {
+        fill("#34181b",x,y+11-h,16,3);
+        fill(game.flash>now ? "#fff5ce" : "#ff6868",x+1,y+12-h,Math.ceil(14*enemy.health/enemy.maxHealth),1);
+      }
+    }
+    if (active.includes(actor)) {
+      aura(x+8,y-17,10,"#613e148c");
+      glyph(x+7,y-20,"#ffec96",["XX","XX","XX","  ","XX"]);
+    }
+  }
+  if (swing && swing.until > now) drawSwing(player.at[0]*size,player.at[1]*size,0,player.facing[0]<0,false,art);
+  context.restore();
+  if (art.weather !== "none") {
+    for (let i=0;i<45;i++) {
+      const snow = art.weather === "snow";
+      const y = (i*47+now/(snow ? 36 : 77))%256;
+      fill(snow ? "#fffcee" : art.light, (i*89+Math.round(4*Math.sin(i+now/800)))%320, snow ? y : 256-y,1,1);
+    }
+  }
+  drawRoute(active);
+}
+
 function draw(now) {
+  if (game.journey) {
+    drawJourney(now);
+    return;
+  }
   const { level, player, enemy, treasureTaken, door, key, supply, swing, portalAt, outcome, rewardClaimed } = game;
   const style = level.art ?? themes[level.theme];
   const sparkle = Math.floor(now / 260) % 3;
@@ -7024,7 +7657,12 @@ function draw(now) {
     aura(tx + 8, ty + 7, 22, (style.treasure ?? style.light) + (treasureTaken ? "81" : "38"));
   }
   sprite(treasureTaken ? "chestOpen" : "chest", tx, ty);
-  if (game.inn && !treasureTaken && /信|帖|函/.test(level.treasure.name)) sprite("inn_letter",tx+1,ty-7,14,9);
+  if (level.trail && !treasureTaken && isCrystalTreasure(level.treasure)) {
+    aura(tx+8,ty-3,11,"#6ef8f864");
+    drawCrystal(tx+4,ty-7,"#79e8ec");
+  } else if (game.inn && !treasureTaken && /信|帖|函/.test(level.treasure.name)) {
+    sprite("inn_letter",tx+1,ty-7,14,9);
+  }
 
   if (portalAt && !outcome) {
     const [x, y] = portalAt.map(v => v * size);
@@ -7072,16 +7710,7 @@ function draw(now) {
       ? Math.sin(now / 45) * 1.3 : 0;
     sprite(art, x + (size - actorWidth) / 2, y + 15 - h + step, actorWidth, h, flip);
     if (level.trail && kind === "player" && swing && swing.until > now) {
-      const weaponArt = equippedArt(rewardClaimed);
-      context.save();
-      context.translate(x+8, y+8+step);
-      const angle = Math.atan2(swing.facing[1],swing.facing[0]);
-      context.rotate(angle + Math.PI/2 + .75 - (swing.until-now)/100);
-      const length = weaponArt === "inn_sword" ? (rewardClaimed ? 23 : 16) : Math.round((sprites[weaponArt].naturalHeight || 20) * .82);
-      if (rewardClaimed) aura(0,6-length,12,style.light + "70");
-      const bladeWidth = weaponArt === "inn_sword" ? length/4 : 8;
-      sprite(weaponArt,-bladeWidth/2,6-length,bladeWidth,length,flip);
-      context.restore();
+      drawSwing(x,y,step,flip,rewardClaimed,style);
     }
     if (kind === "npc" && !(level.trail && rewardClaimed)) glyph(x + 7, y + 7 - h, "#f3d497", ["XX", "XX", "XX", "  ", "XX"]);
     if (kind === "guard" && (distance(at, player.at) <= 5 || enemy.health < enemy.maxHealth)) {
@@ -7167,6 +7796,15 @@ canvas.addEventListener("click", event => {
   const { left, top, width: renderedWidth, height: renderedHeight } = canvas.getBoundingClientRect();
   const x = Math.floor(((event.clientX - left) / renderedWidth * canvas.width / game.scale + game.camera) / size);
   const y = Math.floor(((event.clientY - top) / renderedHeight * canvas.height / game.scale + game.cameraY) / size);
+  if (game.journey) {
+    if (game.outcome || !$("dialogue").hidden) return;
+    const clicked = journeyStops().find(({at}) => x === at[0] && (y === at[1] || y === at[1]-1));
+    if (clicked) {
+      interactJourney(clicked);
+      refresh();
+    }
+    return;
+  }
   const npc = game.npcAt;
   if (game.outcome || !$("dialogue").hidden || !visible(npc) || x !== npc[0] || y < npc[1] - 1 || y > npc[1]) return;
   if (canTalk()) {
@@ -7185,8 +7823,15 @@ $("load-blueprint").addEventListener("click", () => {
   }
 });
 
+$("play-adventure").addEventListener("click",()=>{
+  const id = $("adventure-choice").value;
+  loadLevel(presets[id],id);
+  canvas.focus({preventScroll:true});
+});
+
 const creationForm = $("creation-form");
 const offline = location.protocol === "file:";
+const gameBuild = document.querySelector('meta[name="game-build"]').content;
 $("creator").open = !offline;
 creationForm.hidden = offline;
 $("creation-offline").hidden = !offline;
@@ -7206,20 +7851,20 @@ creationForm.addEventListener("submit", async event => {
   $("generation-fallback").hidden = true;
   const started = performance.now();
   const elapsed = () => ((performance.now() - started) / 1000).toFixed(1);
-  const tick = () => { status.textContent = `DeepSeek 正在设计场景、路线和故事… ${Math.floor((performance.now() - started) / 1000)} 秒`; };
+  const tick = () => { status.textContent = `DeepSeek 正在匹配玩法、配色和故事… ${Math.floor((performance.now() - started) / 1000)} 秒`; };
   tick();
   const timer = setInterval(tick, 1000);
   const timeout = setTimeout(() => request.abort("timeout"), 52000);
   let level;
   try {
     const response = await fetch("/api/generate", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt }), signal: request.signal
+      method: "POST", headers: { "Content-Type": "application/json", "X-Game-Build": gameBuild },
+      body: JSON.stringify({prompt,template:$("creator-template").value || undefined}), signal: request.signal
     });
     const result = await response.json();
     request.signal.throwIfAborted();
     if (!response.ok) throw new Error(result.error || "生成服务暂不可用。");
-    validateLevel(result.level);
+    validateLevel(expandAdventure(result.level));
     level = result.level;
   } catch (error) {
     if (request.signal.aborted && request.signal.reason !== "timeout") return;
@@ -7236,14 +7881,14 @@ creationForm.addEventListener("submit", async event => {
   if (level) {
     loadLevel(level, "generated");
     draw(performance.now());
-    status.textContent = `《${level.title}》已生成，用时 ${elapsed()} 秒。`;
+    status.textContent = `《${game.level.title}》已生成，用时 ${elapsed()} 秒。`;
     canvas.focus({ preventScroll: true });
   }
 });
 $("generation-fallback").addEventListener("click", () => {
-  const id = "demo";
+  const id = $("creator-template").value || $("adventure-choice").value;
   loadLevel(presets[id], id);
-  $("creation-status").textContent = `已加载《${presets[id].title}》。`;
+  $("creation-status").textContent = `已加载《${game.level.title}》。`;
   canvas.focus({ preventScroll: true });
 });
 
@@ -7306,7 +7951,7 @@ $("reset-bgm").addEventListener("click", () => {
   showBgmState();
 });
 
-loadLevel(presets.demo, "demo");
+loadLevel(presets.allies, "allies");
 requestAnimationFrame(frame);
 </script>
 </body>
