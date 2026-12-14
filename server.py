@@ -24,7 +24,7 @@ ROUTES = {
 SCENES = {"beacon": "灯塔、火焰", "archive": "书架、档案", "ferry": "码头、船与水尺",
           "grove": "藤蔓、森林", "crystal": "冰洞、水晶"}
 DIFFICULTIES = {"easy": (1, 3), "normal": (2, 4), "hard": (3, 5)}
-SYSTEM_PROMPT = """为像素冒险《驿路百景》写一关完整的短篇。只输出与示例同结构的 JSON，保留所有字段名。
+SYSTEM_PROMPT = """为像素冒险《驿路》写一关完整的短篇。只输出与示例同结构的 JSON，保留所有字段名。
 route 只能从候选路线中选，沿路向右推进。layout 选 standard 或 deep，后者的钥匙、宝箱更靠后。
 difficulty 选 easy、normal 或 hard。hero 选 knight（短剑换金剑）、ranger（匕首换长刀）、mage（木杖换宝石法杖），武器名称要对应。guide 选 smith（工匠）、scout（斥候）、sage（长者）。
 敌人名称与预制外观一致。守卫是戴面具的人形巡卫，林地和渡口首领是高大的山怪，其他场景首领为有角的魔将。不要写成蛇、龙或动物。
@@ -264,7 +264,7 @@ class GameHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="启动驿路百景本地服务")
+    parser = argparse.ArgumentParser(description="启动驿路本地服务")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--art", help="本地 art/build 下的已打包版本名")
     args = parser.parse_args()
@@ -284,7 +284,7 @@ def main():
     with ThreadingHTTPServer(("127.0.0.1", args.port), GameHandler) as server:
         server.game_html = html
         server.presets = json.loads(levels[1])
-        print(f"驿路百景  http://127.0.0.1:{server.server_port}", flush=True)
+        print(f"驿路  http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

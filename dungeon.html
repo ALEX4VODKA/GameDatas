@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>驿路百景 · 像素冒险</title>
+<title>驿路</title>
 <style>
 :root { color-scheme: dark; --bg: #0c1115; --surface: #131c20; --line: #2b3639; --ink: #edf0e8; --muted: #acbcb9; --accent: #e7c17e; font: 15px/1.55 system-ui, "Microsoft YaHei", sans-serif; }
 * { box-sizing: border-box; }
@@ -77,7 +77,7 @@ footer a { color: #ccd6ce; }
 <body>
 <main>
   <header>
-    <div><h1>驿路百景</h1><p>沿驿路前行，赴一场旧约。</p></div>
+    <div><h1>驿路</h1><p>沿驿路前行，赴一场旧约。</p></div>
     <nav class="levels" aria-label="演示关卡">
       <button type="button" data-level="demo" aria-pressed="true">试玩示例 · 第七盏灯</button>
     </nav>
@@ -5934,7 +5934,6 @@ const courtyard = JSON.parse($("courtyard").textContent);
 if (courtyard) {
   document.querySelector('[data-level="demo"]').textContent = "试玩示例 · " + presets.demo.title;
   document.querySelector("header p").textContent = courtyard.name + " · 过木桥，送请帖，赶一场茶会。";
-  document.title = document.querySelector("header h1").textContent + " · " + courtyard.name;
 }
 /* COURTYARD_RENDERER */
 const kits = { knight: ["blade", "gilt"], ranger: ["dagger", "saber"], mage: ["twig", "ruby"] };
