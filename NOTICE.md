@@ -1,4 +1,4 @@
-# 雾岭遗迹 · 授权、署名与 AI 制作声明
+# 驿路百景 · 授权、署名与 AI 制作声明
 
 发布者为 [ALEX4VODKA](https://github.com/ALEX4VODKA)，项目地址为 [GameDatas](https://github.com/ALEX4VODKA/GameDatas)。以下声明同样适用于本项目发布的离线游戏包。单个 HTML 内嵌了不同来源的内容，请按下表分别使用。
 

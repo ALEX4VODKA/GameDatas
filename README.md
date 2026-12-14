@@ -1,8 +1,10 @@
-# 雾岭遗迹
+# 驿路百景
 
 一段横向滚动的像素冒险。打开 `dungeon.html` 就能离线试玩《第七盏灯》。通过本地服务输入需求可以生成一关独立故事。拾取符环后故事完结，选择重玩会保留本关的配置。
 
-**[下载《晴日驿站》修复版和 16 张 PNG](https://github.com/ALEX4VODKA/GameDatas/releases/download/v1.0.0/04-sunny-inn.zip)** · [全部版本](https://github.com/ALEX4VODKA/GameDatas/releases/tag/v1.0.0) · [美术工作流](art/ART_WORKFLOW.md) · [授权与 AI 制作声明](NOTICE.md)
+“驿路”取自陆游诗中的“驿路梨花处处开”，呼应沿路过桥、到驿亭赴约的玩法。“百景”取自《江南百景图》，呼应沿途的古风场景与市井日常。晴日驿站是第一套美术主题，《一封请帖》是其中的试玩故事。[诗句出处](https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505021055_B0tsxd.pdf#page=9) · [游戏官网](https://wwwcdn.coconut.is/game/jiangnan)
+
+**[历史试玩包与 16 张 PNG](https://github.com/ALEX4VODKA/GameDatas/releases/tag/v1.0.0)** · [美术工作流](art/ART_WORKFLOW.md) · [授权与 AI 制作声明](NOTICE.md)
 
 解压下载的 ZIP 后双击其中的 `dungeon.html`。每个版本都能离线玩，在线创作需另行启动本地服务。代码与工具采用 MIT，《晴日驿站》美术和工作流文档采用 CC BY 4.0，第三方素材按原授权使用。
 
@@ -13,7 +15,7 @@
 | [03-sunny-inn-first.zip](https://github.com/ALEX4VODKA/GameDatas/releases/download/v1.0.0/03-sunny-inn-first.zip) | 晴日驿站首个试玩版，开场故事《一封请帖》 |
 | [04-sunny-inn.zip](https://github.com/ALEX4VODKA/GameDatas/releases/download/v1.0.0/04-sunny-inn.zip) | 晴日驿站修复版，保留剑柄，额外的武器只在攻击时显示 |
 
-历史版本来自各阶段实际运行的前端页面或本地构建文件。仓库提供最新源码。要自己生成《晴日驿站》，请按[预览与打包步骤](art/ART_WORKFLOW.md)操作。
+v1.0.0 保存各阶段的前端快照，沿用当时的标题。当前源码采用《驿路百景》。要生成带新标题的晴日驿站试玩版，请按[预览与打包步骤](art/ART_WORKFLOW.md)操作。
 
 ![晴日驿站的暖色庭院、角色与物品样稿](art/templates/sunny-inn/sheet.png)
 
