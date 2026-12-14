@@ -6,6 +6,8 @@
 
 **[历史试玩包与 16 张 PNG](https://github.com/ALEX4VODKA/GameDatas/releases/tag/v1.0.0)** · [美术工作流](art/ART_WORKFLOW.md) · [授权与 AI 制作声明](NOTICE.md)
 
+**[用 6.3 Astra 开始美术专用对话](art/ART_CHAT.md)**。在 GameDatas 工作区新建对话，选择 6.3 Astra，把交接文档中的开场指令和第一套美术主题一起发给它。
+
 解压下载的 ZIP 后双击其中的 `dungeon.html`。每个版本都能离线玩，在线创作需另行启动本地服务。代码与工具采用 MIT，《晴日驿站》美术和工作流文档采用 CC BY 4.0，第三方素材按原授权使用。
 
 | 离线包 | 内容 |
