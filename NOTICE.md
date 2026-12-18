@@ -1,16 +1,17 @@
 # 驿路 · 授权、署名与 AI 制作声明
 
-发布者为 [ALEX4VODKA](https://github.com/ALEX4VODKA)，项目地址为 [GameDatas](https://github.com/ALEX4VODKA/GameDatas)。以下声明同样适用于本项目发布的离线游戏包。单个 HTML 内嵌了不同来源的内容，请按下表分别使用。
+发布者为 [ALEX_VODKA](https://github.com/ALEX4VODKA)，项目地址为 [GameDatas](https://github.com/ALEX4VODKA/GameDatas)。本声明适用于随附它的项目版本和离线游戏包。历史版本的授权和署名条件保持不变。单个 HTML 内嵌了不同来源的内容，请按下表分别使用。
 
 | 内容 | 授权 |
 | --- | --- |
 | 本项目编写的游戏程序、服务端、打包工具和配套使用说明 | [MIT](LICENSE)。分发程序或其重要部分时请保留版权与许可声明。 |
 | 《晴日驿站》样稿、16 张切片及其预览、切图标注、提示词和美术工作流文档 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) · [许可全文](LICENSE-CC-BY-4.0.txt)。可以分享、改编和商用，须适当署名、附许可链接并说明改动。 |
+| 本版及以后新增、未另行授权的原创配乐、音效、美术、视频等资产 | [原创资产使用声明](ASSETS-LICENSE.md)。未经 ALEX_VODKA 事先书面许可禁止商用。 |
 | 下列第三方图像和音乐 | 依各自作者发布的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 使用。 |
 
 ## 署名示例
 
-> 《晴日驿站》美术与工作流，ALEX4VODKA / [GameDatas](https://github.com/ALEX4VODKA/GameDatas)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次修改了地砖配色。
+> 《晴日驿站》美术与工作流，ALEX_VODKA / [GameDatas](https://github.com/ALEX4VODKA/GameDatas)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次修改了地砖配色。
 
 请将改动说明换成实际情况，原样使用时可写“未修改”。转发单张 PNG 时，可将署名放在作品说明、游戏致谢或随附文件中。
 

@@ -4,7 +4,7 @@
 
 **首套样板**　[晴日驿站样稿](templates/sunny-inn/sheet.png) · [提示词](templates/sunny-inn/prompt.md) · [切图坐标](templates/sunny-inn/layout.json) · [打包脚本](../tools/art_pack.py)
 
-本工作流文档与《晴日驿站》美术由 ALEX4VODKA 以 CC BY 4.0 发布。打包脚本使用 MIT。复用和发布时请参阅[署名示例与 AI 制作声明](../NOTICE.md)。
+本工作流文档与《晴日驿站》已发布美术由 ALEX_VODKA 以 CC BY 4.0 发布。打包脚本使用 MIT。未另行授权的新增原创美术适用[原创资产使用声明](../ASSETS-LICENSE.md)，未经 ALEX_VODKA 事先书面许可禁止商用。复用和发布时请参阅[署名示例与 AI 制作声明](../NOTICE.md)。
 
 ## 1. 出样与确认
 

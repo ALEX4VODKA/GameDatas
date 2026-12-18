@@ -4,11 +4,13 @@
 
 “驿路”取自陆游诗中的“驿路梨花处处开”，呼应沿路过桥、到驿亭赴约的玩法。晴日驿站是第一套美术主题，《一封请帖》是其中的试玩故事。[诗句出处](https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505021055_B0tsxd.pdf#page=9)
 
-**[历史试玩包与 16 张 PNG](https://github.com/ALEX4VODKA/GameDatas/releases/tag/v1.0.0)** · [美术工作流](art/ART_WORKFLOW.md) · [授权与 AI 制作声明](NOTICE.md)
+**[历史试玩包与 16 张 PNG](https://github.com/ALEX4VODKA/GameDatas/releases/tag/v1.0.0)** · [美术工作流](art/ART_WORKFLOW.md) · [授权与 AI 制作声明](NOTICE.md) · [原创资产使用声明](ASSETS-LICENSE.md)
+
+**© 2026 ALEX_VODKA** · 代码按 [MIT](LICENSE) 开源。**新增原创资产未经 ALEX_VODKA 事先书面许可禁止商用**，包括随游戏内嵌的新增配乐。已授权资产和第三方素材继续适用原许可，具体范围见 [授权清单](NOTICE.md)。
 
 **[用 6.3 Astra 开始美术专用对话](art/ART_CHAT.md)**。在 GameDatas 工作区新建对话，选择 6.3 Astra，把交接文档中的开场指令和第一套美术主题一起发给它。
 
-解压下载的 ZIP 后双击其中的 `dungeon.html`。每个版本都能离线玩，在线创作需另行启动本地服务。代码与工具采用 MIT，《晴日驿站》美术和工作流文档采用 CC BY 4.0，第三方素材按原授权使用。
+解压下载的 ZIP 后双击其中的 `dungeon.html`。每个版本都能离线玩，在线创作需另行启动本地服务。历史包中的《晴日驿站》美术和工作流文档仍按 CC BY 4.0 授权。
 
 | 离线包 | 内容 |
 | --- | --- |
